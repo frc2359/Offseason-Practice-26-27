@@ -26,6 +26,8 @@ import frc.robot.subsystems.CommandSwerveDrivetrain;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 
+import edu.wpi.first.wpilibj.Joystick; 
+
 public class RobotContainer {
     public static PIDController xPID = new PIDController(4.25, 0, 0);
     public static PIDController yPID = new PIDController(4.25, 0, 0);
@@ -46,7 +48,8 @@ public class RobotContainer {
 
     private final Telemetry logger = new Telemetry(MaxSpeed);
 
-    public static final CommandXboxController joystick = new CommandXboxController(0);
+    public static final CommandXboxController operator = new CommandXboxController(0);
+    public static final Joystick joystick = new Joystick(1);
 
     public static final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
@@ -85,10 +88,10 @@ public class RobotContainer {
         //    point.withModuleDirection(new Rotation2d(-joystick.getLeftY(), -joystick.getLeftX()))
         //));
 
-        joystick.povUp().whileTrue(drivetrain.applyRequest(() ->
+        operator.povUp().whileTrue(drivetrain.applyRequest(() ->
             forwardStraight.withVelocityX(0.5).withVelocityY(0))
         );
-        joystick.povDown().whileTrue(drivetrain.applyRequest(() ->
+        operator.povDown().whileTrue(drivetrain.applyRequest(() ->
             forwardStraight.withVelocityX(-0.5).withVelocityY(0))
         );
 
@@ -111,7 +114,7 @@ public class RobotContainer {
     }
 
     public SwerveRequest.FieldCentric driveRequest() {
-      if(joystick.getHID().getAButtonPressed()) {
+      if(operator.getHID().getAButtonPressed()) {
         if(moveToTarget) {
           moveToTarget = false;
         } else {
@@ -123,9 +126,9 @@ public class RobotContainer {
       if(moveToTarget) {
         return PidRequest(targetPose);
       } else {
-        return drive.withVelocityX(-joystick.getLeftY() * MaxSpeed) // Drive forward with negative Y (forward)
-                    .withVelocityY(-joystick.getLeftX() * MaxSpeed) // Drive left with negative X (left)
-                    .withRotationalRate(-joystick.getRightX() * MaxAngularRate); // Drive counterclockwise with negative X (left)
+        return drive.withVelocityX(-joystick.getX() * MaxSpeed) // Drive forward with negative Y (forward)
+                    .withVelocityY(-joystick.getY() * MaxSpeed) // Drive left with negative X (left)
+                    .withRotationalRate(-joystick.getTwist() * MaxAngularRate); // Drive counterclockwise with negative X (left)
       }
     }
 
