@@ -11,6 +11,7 @@ import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import frc.robot.subsystems.Elevator;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 
 import java.lang.Math;
@@ -102,14 +103,22 @@ public class Robot extends TimedRobot {
     @Override
     public void teleopPeriodic() {
 
-      if(RobotContainer.joystick.b().getAsBoolean()) {
+      if(RobotContainer.operator.b().getAsBoolean()) {
         RobotContainer.targetPose = new Pose2d(2, 2, Rotation2d.kZero);
-      } else if(RobotContainer.joystick.x().getAsBoolean()) {
+      } else if(RobotContainer.operator.x().getAsBoolean()) {
         RobotContainer.targetPose = new Pose2d(-1, 1, Rotation2d.kCCW_Pi_2);
-      } else if(RobotContainer.joystick.y().getAsBoolean()) {
+      } else if(RobotContainer.operator.y().getAsBoolean()) {
         RobotContainer.targetPose = new Pose2d(1, -2, Rotation2d.kCW_Pi_2);
-      } else if(RobotContainer.joystick.getRightTriggerAxis() > 0.5) {
+      } else if(RobotContainer.operator.getRightTriggerAxis() > 0.5) {
         RobotContainer.targetPose = new Pose2d(0, 0, Rotation2d.kZero);
+      }
+
+      if(m_robotContainer.operator.getHID().getRightBumperButton()) {
+        Elevator.intake();
+      } else if(m_robotContainer.operator.getHID().getLeftBumperButton()) {
+        Elevator.outtake();
+      } else {
+        Elevator.stop();
       }
 
     }
