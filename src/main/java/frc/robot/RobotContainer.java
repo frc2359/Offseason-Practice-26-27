@@ -126,8 +126,8 @@ public class RobotContainer {
       if(moveToTarget) {
         return PidRequest(targetPose);
       } else {
-        return drive.withVelocityX(-joystick.getX() * MaxSpeed) // Drive forward with negative Y (forward)
-                    .withVelocityY(-joystick.getY() * MaxSpeed) // Drive left with negative X (left)
+        return drive.withVelocityX(-joystick.getY() * MaxSpeed) // Drive forward with negative Y (forward)
+                    .withVelocityY(-joystick.getX() * MaxSpeed) // Drive left with negative X (left)
                     .withRotationalRate(-joystick.getTwist() * MaxAngularRate); // Drive counterclockwise with negative X (left)
       }
     }

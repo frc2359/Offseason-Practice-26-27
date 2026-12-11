@@ -112,15 +112,6 @@ public class Robot extends TimedRobot {
       } else if(RobotContainer.operator.getRightTriggerAxis() > 0.5) {
         RobotContainer.targetPose = new Pose2d(0, 0, Rotation2d.kZero);
       }
-
-      if(m_robotContainer.operator.getHID().getRightBumperButton()) {
-        Elevator.intake();
-      } else if(m_robotContainer.operator.getHID().getLeftBumperButton()) {
-        Elevator.outtake();
-      } else {
-        Elevator.stop();
-      }
-
     }
 
     @Override
